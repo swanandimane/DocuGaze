@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@layer base {
+  /* App background — dark first, light via .light on <html> handled in JS */
+  .app-bg {
+    @apply bg-slate-950 text-slate-100;
+    background-image: radial-gradient(circle at 15% -10%, rgba(99, 102, 241, 0.18), transparent 40%),
+      radial-gradient(circle at 90% 0%, rgba(6, 182, 212, 0.14), transparent 38%),
+      radial-gradient(circle at 50% 120%, rgba(139, 92, 246, 0.16), transparent 45%);
+  }
+  html.light .app-bg {
+    @apply bg-slate-100 text-slate-900;
+    background-image: radial-gradient(circle at 12% -10%, rgba(99, 102, 241, 0.16), transparent 40%),
+      radial-gradient(circle at 90% 0%, rgba(6, 182, 212, 0.12), transparent 38%);
+  }
+}
+
+@layer components {
+  /* Frosted glass surface — the core visual material */
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+  html.light .glass {
+    @apply border-slate-900/10 bg-white/60;
+  }
+  .glass-strong {
+    @apply border border-white/15 bg-white/10 backdrop-blur-2xl;
+  }
+  html.light .glass-strong {
+    @apply border-slate-900/10 bg-white/80;
+  }
+
+  .text-muted {
+    @apply text-slate-400;
+  }
+  html.light .text-muted {
+    @apply text-slate-500;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-transparent focus-visible:ring-2 focus-visible:ring-brand-primary;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+  background-clip: content-box;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High Contrast Overrides */
+html.high-contrast {
+  color-scheme: dark;
+}
+html.light.high-contrast {
+  color-scheme: light;
+}
+
+/* Dark mode high contrast */
+html.high-contrast .glass, 
+html.high-contrast .glass-strong {
+  background-color: rgba(0, 0, 0, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: none !important; /* Disable blur for solid high contrast */
+}
+
+html.high-contrast .text-muted,
+html.high-contrast [class*="text-slate-"] {
+  color: #f1f5f9 !important; /* slate-100 */
+}
+
+/* Light mode high contrast */
+html.light.high-contrast {
+  background-color: #ffffff !important;
+}
+
+html.light.high-contrast .app-bg {
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+html.light.high-contrast .glass,
+html.light.high-contrast .glass-strong {
+  background-color: #ffffff !important;
+  border-color: #000000 !important;
+  color: #000000 !important;
+  backdrop-filter: none !important;
+}
+
+html.light.high-contrast .text-muted,
+html.light.high-contrast [class*="text-slate-"] {
+  color: #020617 !important; /* slate-950 */
+}
+
+html.light.high-contrast input::placeholder {
+  color: #334155 !important;
+}
+
+html.high-contrast *:focus-visible {
+  outline: 3px solid #6366F1 !important;
+  outline-offset: 2px !important;
+}

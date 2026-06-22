@@ -1,0 +1,224 @@
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #030712; /* Deep dark background */
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.5s ease;
+}
+
+/* Shifting animated orbs in background */
+.orb-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.22;
+  mix-blend-mode: screen;
+}
+
+.orb-1 {
+  top: -10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+  animation: float-slow 25s infinite alternate ease-in-out;
+}
+
+.orb-2 {
+  bottom: -10%;
+  right: -10%;
+  width: 45vw;
+  height: 45vw;
+  background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+  animation: float-slow-reverse 20s infinite alternate ease-in-out;
+}
+
+.orb-3 {
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+  animation: float-slow-center 30s infinite alternate ease-in-out;
+  opacity: 0.14;
+}
+
+@keyframes float-slow {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(8%, 12%) scale(1.15);
+  }
+  100% {
+    transform: translate(-5%, -8%) scale(0.9);
+  }
+}
+
+@keyframes float-slow-reverse {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-10%, -15%) scale(0.9);
+  }
+  100% {
+    transform: translate(6%, 8%) scale(1.2);
+  }
+}
+
+@keyframes float-slow-center {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-45%, -55%) scale(1.1);
+  }
+  100% {
+    transform: translate(-55%, -45%) scale(0.95);
+  }
+}
+
+/* Light mode overrides if HTML has .light */
+html.light .login-page {
+  background-color: #f8fafc; /* light slate background */
+}
+html.light .orb {
+  mix-blend-mode: multiply;
+  filter: blur(100px);
+}
+html.light .orb-1 {
+  background: radial-gradient(circle, #a5b4fc 0%, transparent 70%);
+  opacity: 0.4;
+}
+html.light .orb-2 {
+  background: radial-gradient(circle, #67e8f9 0%, transparent 70%);
+  opacity: 0.35;
+}
+html.light .orb-3 {
+  background: radial-gradient(circle, #c084fc 0%, transparent 70%);
+  opacity: 0.3;
+}
+
+/* Custom shimmer animation for submit button */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  transition: all 0.5s;
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmer-btn-effect 1.2s ease-in-out;
+}
+
+@keyframes shimmer-btn-effect {
+  0% {
+    transform: translate(-30%, -30%) rotate(30deg);
+  }
+  100% {
+    transform: translate(30%, 30%) rotate(30deg);
+  }
+}
+
+/* Enhanced card visuals */
+.login-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  transition: transform 0.36s cubic-bezier(.2,.9,.3,1), box-shadow 0.36s;
+  will-change: transform;
+}
+.login-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 60px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.03);
+}
+.login-card:focus-within {
+  transform: translateY(-4px);
+}
+
+/* Logo badge subtle pulse */
+.logo-badge {
+  position: relative;
+  overflow: visible;
+}
+.logo-badge::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 14px;
+  background: radial-gradient(closest-side, rgba(99,102,241,0.12), transparent 60%);
+  filter: blur(10px);
+  opacity: 0.9;
+  z-index: -1;
+  transform: scale(0.98);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.logo-badge:hover::after { transform: scale(1.06); opacity: 1; }
+
+/* Input focus & icon styling */
+.glass input, .glass textarea {
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+}
+.glass input:focus, .glass textarea:focus {
+  box-shadow: 0 6px 30px rgba(99,102,241,0.12), 0 1px 0 rgba(255,255,255,0.02);
+  transform: translateY(-1px);
+}
+.relative .lucide-react, .relative svg {
+  transition: transform 0.22s ease, color 0.18s ease;
+}
+.relative .lucide-react:hover, .relative svg:hover { transform: translateY(-2px); }
+
+/* Subtle floating micro-lines behind form */
+.login-page::before {
+  content: '';
+  position: absolute;
+  left: -10%;
+  top: 30%;
+  width: 120%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.02), transparent);
+  transform: rotate(-6deg);
+  z-index: 0;
+}
+
+/* smaller responsive tweaks */
+@media (max-width: 520px) {
+  .orb-1, .orb-2, .orb-3 { filter: blur(60px); }
+  .login-card { padding: 1.25rem !important; }
+}
